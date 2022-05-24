@@ -112,6 +112,27 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 ```
 
 - **Utilizamos otra función para el modo multijugador:**
+
+```
+void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_jug2, int pos_y_jug2){
+    int salida = 0; //para que cuando encuentre la salida se incremente y termmine el juego
+    int pillado = 0; //para que cuando le pille se incremente y termine el juego
+
+    do{ //este bucle se va a ejecutar durante todo el juego, y es do while porque queremos que se inicie al menos una vez y luego continue
+
+        imprime_laberinto(laberinto1, Y, X); //para dibujar, imprimir, el laberinto en pantalla
+
+        entrada_multi(laberinto1, &pos_x_jug, &pos_y_jug, &salida, &pos_x_jug2, &pos_y_jug2, &pillado);
+        //para verificar y modificar las posiciones
+
+        actualiza_multi(laberinto1, pos_x_jug, pos_y_jug, pos_x_jug2, pos_y_jug2);
+        //para ir actualizando el laberinto cada vez que se modifica la posicion de los jugadores
+
+    }while(salida == 0 && pillado == 0); //se ejecuta el bucle mientras la salida valga 0 y pillado tambien
+}
+```
+
+
 ```
 void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *salida, int *pos_x_jug2, int *pos_y_jug2, int *pillado){
     char tecla1; //para almacenar la orden de movimiento del usuario
@@ -296,6 +317,27 @@ void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
         //hasta que encuentre la salida
 
     }while(salida == 0);
+}
+
+```
+
+
+
+```
+void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_jug,int pos_y_jug)
+{
+    system("cls");//para que borre el mapa anterior de la pantalla e imprima el actualizado
+   printf("Bien jugado, para tener %i a%cos no esta mal :) Pasemos al siguiente laberinto, ahora con vision reducida...\n",j[0].edad,164);
+    int i,l;
+
+    for(i=pos_y_jug-2;i<=pos_y_jug+2; i++){
+        for(l=pos_x_jug-2; l<=pos_x_jug+2; l++){
+            printf("%c ",lab[i][l]);
+        }
+        printf("\n");
+    }
+
+    printf("\n");
 }
 
 ```
