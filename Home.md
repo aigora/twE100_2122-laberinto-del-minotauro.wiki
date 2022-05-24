@@ -18,12 +18,20 @@ void jugador1(int lab[][X], int pos_x_jug, int pos_y_jug){
     lab[pos_y_jug][pos_x_jug] = 'o';
 }
 ```
+Como se puede ver en el código anterior, el símbolo del jugador 1 será la letra o.
+Esta función se utilizará tanto en el modo de juego individual como en el modo multijugador, y para usarla habrá que pasarle el nombre de la matriz que contiene el mapa del laberinto, y la posición del jugador.
+Lo que hará esta función es cambiar el contenido del laberinto que está en la posición que le hemos pasado a la función por el símbolo del jugador, es decir, lo cambia por la letra o.
 
 ```
 void jugador2(int laberinto1[Y][X],int pos_x_jug2, int pos_y_jug2){
     laberinto1[pos_y_jug2][pos_x_jug2] = 'M';
 }
 ```
+Como vemos en el fragmento de código anterior, el símbolo del jugador 2 será la letra M que hará referencia al minotauro.
+El funcionamiento de esta función será exactamente igual a la función *jugador1*, solo que en este caso cambiará la posición del laberinto que le pasamos a la función por la letra M.
+Esta función se usará únicamente en el modo multijugador. 
+
+
 
 - **Funciones para imprimir laberintos:**
 
