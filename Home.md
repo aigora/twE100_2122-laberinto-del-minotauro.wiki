@@ -25,7 +25,75 @@ void jugador2(int laberinto1[Y][X],int pos_x_jug2, int pos_y_jug2){
 }
 ```
 
+- **Funciones para imprimir laberintos:
+
+```
+void imprime_laberinto(int lab[][X],int f,int c){
+    system("cls"); //para que borre el mapa anterior de la pantalla e imprima el actualizado
+
+    int i,j;
+
+    printf("\nEstupendo, empecemos con el laberinto mas facil para entrar en calor. Tu objetivo...llegar a la meta lo antes posible\n\n");
+
+    for(i=0; i<f; i++){
+        for(j=0; j<c; j++){
+            printf("%c ",lab[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+
+}
+```
+
+
+```
+void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_jug,int pos_y_jug)
+{
+    system("cls");//para que borre el mapa anterior de la pantalla e imprima el actualizado
+   printf("Bien jugado, para tener %i a%cos no esta mal :) Pasemos al siguiente laberinto, ahora con vision reducida...\n",j[0].edad,164);
+    int i,l;
+
+    for(i=pos_y_jug-2;i<=pos_y_jug+2; i++){
+        for(l=pos_x_jug-2; l<=pos_x_jug+2; l++){
+            printf("%c ",lab[i][l]);
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+}
+```
+
+
+
 - **Utilizamos una función para el modo de juego individual:**
+
+```
+void juego(int lab[][X], int pos_x_jug, int pos_y_jug){
+    int salida = 0; //para que cuando encuentre la salida se incremente y termmine el juego
+
+    do{ //este bucle se va a ejecutar durante todo el juego, y es do while porque queremos que se inicie al menos una vez y luego continue
+        //dentro del bucle vamos a hacer 3 funciones:
+
+        imprime_laberinto(lab,Y,X); //para dibujar, imprimir, el laberinto en pantalla
+
+        entrada(lab, &pos_x_jug, &pos_y_jug, &salida);
+        //para verificar y modificar las posiciones
+        //necesitaremos que lo que se modifique dentro de la funcion, se modifique tambien fuera
+        //para modificar variables dentro y fuera de la funcion, haremos paso por referencia con punteros
+
+        actualiza(lab, pos_x_jug, pos_y_jug);
+        //para ir actualizando el laberinto cada vez que se modifica la posicion del jugador
+        //hasta que encuentre la salida
+
+    }while(salida == 0); //se ejecuta el bucle mientras la salida valga 0, es decir, mientras no se haya incrementado y por tanto no haya encontrado la salida
+
+}
+```
+
+
 ```
 void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
     char tecla; //para almacenar la orden de movimiento del usuario
@@ -293,6 +361,14 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
 }
 
 ```
+
+```
+void actualiza_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_jug2, int pos_y_jug2){
+    jugador1(laberinto1, pos_x_jug, pos_y_jug); //hace llamada a la funcion jugador, para actualizar su posicion, es decir, la nueva posicion de 'o'
+    jugador2(laberinto1, pos_x_jug2, pos_y_jug2);
+}
+```
+
 
 - **Funciones para el laberinto con visión limitada:**
 ```
