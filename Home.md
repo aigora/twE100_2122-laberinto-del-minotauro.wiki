@@ -11,6 +11,7 @@ La ejecución del programa es la siguiente:
 ## Funciones del programa
 Las funciones que hemos utilizado en el programa son las siguientes:
 
+
 - **Utilizamos una función para cada jugador** 
 ```
 void jugador1(int lab[][X], int pos_x_jug, int pos_y_jug){
