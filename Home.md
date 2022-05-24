@@ -273,7 +273,7 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
 
 ```
 
-- ** Funciones para el laberinto con visión limitada:**
+- **Funciones para el laberinto con visión limitada:**
 ```
 void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
 {
