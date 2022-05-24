@@ -2,3 +2,9 @@
 ![](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/blob/master/logo.png)
 
 En este programa, podrás divertirte a la vez que mejoras tus capacidades orientativas 
+
+## Ejecución del programa
+La ejecución del programa es la siguiente:
+
+## Funciones del programa
+Las funciones que hemos utilizado en el programa son las sigientes:
