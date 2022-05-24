@@ -54,7 +54,7 @@ void imprime_laberinto(int lab[][X],int f,int c){
 
 }
 ```
-
+Esta primera función como su nombre indica imprimirá los laberintos por pantalla cada vez que realicemos un movimiento con el jugador, para saber que estamos haciendo en cada momento y por donde vamos.
 
 ```
 void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_jug,int pos_y_jug)
