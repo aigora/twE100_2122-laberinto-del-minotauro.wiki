@@ -25,7 +25,7 @@ void jugador2(int laberinto1[Y][X],int pos_x_jug2, int pos_y_jug2){
 }
 ```
 
-- **Funciones para imprimir laberintos:
+- **Funciones para imprimir laberintos:**
 
 ```
 void imprime_laberinto(int lab[][X],int f,int c){
