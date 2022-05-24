@@ -12,7 +12,7 @@ La ejecución del programa es la siguiente:
 Las funciones que hemos utilizado en el programa son las siguientes:
 
 
-- **Utilizamos una función para cada jugador** 
+- **Utilizamos una función para cada jugador:** 
 ```
 void jugador1(int lab[][X], int pos_x_jug, int pos_y_jug){
     lab[pos_y_jug][pos_x_jug] = 'o';
@@ -25,7 +25,7 @@ void jugador2(int laberinto1[Y][X],int pos_x_jug2, int pos_y_jug2){
 }
 ```
 
-- **Utilizamos una función para el modo de juego individual**
+- **Utilizamos una función para el modo de juego individual:**
 ```
 void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
     char tecla; //para almacenar la orden de movimiento del usuario
@@ -107,6 +107,195 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
             }
         }
     }
+}
+
+```
+
+- **Utilizamos otra función para el modo multijugador:**
+```
+void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *salida, int *pos_x_jug2, int *pos_y_jug2, int *pillado){
+    char tecla1; //para almacenar la orden de movimiento del usuario
+
+    //para mover al jugador:
+    if(laberinto1[*pos_y_jug][*pos_x_jug] != '*'  && laberinto1[*pos_y_jug2][*pos_x_jug2] != '*'){
+
+        if(laberinto1[*pos_y_jug + 1][*pos_x_jug + 1] == '\0'){ //compruebo que no ha encontrado la salida
+            *salida = 1;
+        }
+
+
+        //condiciones para pillar??
+        else if(laberinto1[*pos_y_jug2][*pos_x_jug2] ==  laberinto1[*pos_y_jug][*pos_x_jug]){ //si lo atraviesa no pilla
+                *pillado = 1;
+            }
+
+
+        else{ //si no ha encontrado la salida, pide orden de movimiento al jugador
+
+            do{ //utilizo un do-while para asegurar que lo que ha introducido el usuario es correcto
+
+                tecla1 = getch();
+
+            }while(tecla1 != 'd' && tecla1 != 'a' && tecla1 != 'w' && tecla1 != 's' && tecla1 != 'i' && tecla1 != 'l' && tecla1 != 'j' && tecla1 != 'k');
+
+            if(tecla1 == 'd'){ //movimiento a la derecha, para ello, sumo 1 a las columnas (pos_x_jug)
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'o'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug][*pos_x_jug] = ' ';
+                }
+
+                *pos_x_jug = *pos_x_jug + 1;
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == '*'){//si tiene muro esa posicion, lo devuelvo a la posicion original
+                    *pos_x_jug = *pos_x_jug - 1; //lo muevo a la izquierda porque lo habia movido a la derecha
+                }
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                    *pillado = 1;
+                }
+
+            }
+
+            if(tecla1 == 'a'){ //movimiento a la izquierda, para ello resto 1 a las columnas (pos_x_jug)
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'o'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug][*pos_x_jug] = ' ';
+                }
+
+                *pos_x_jug = *pos_x_jug - 1;
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == '*'){
+                    *pos_x_jug = *pos_x_jug + 1;
+                }
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                    *pillado = 1;
+                }
+
+            }
+
+            if(tecla1 == 'w'){ //movimiento hacia arriba, para ello resto 1 a las filas (pos_y_jug)
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'o'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug][*pos_x_jug] = ' '; //cambia la posicion anterior del jugador si es un o por un espacio
+                }
+
+                *pos_y_jug = *pos_y_jug - 1;
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == '*'){ //si tiene muro esa posicion, lo devuelvo a la posicion original
+                    *pos_y_jug = *pos_y_jug + 1; //lo muevo hacia abajo porque lo habia movido hacia arriba
+                }
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                    *pillado = 1;
+                }
+
+            }
+
+            if(tecla1 == 's'){ //movimiento hacia abajo, para ello sumo 1 a las filas (pos_y_jug)
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'o'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug][*pos_x_jug] = ' ';
+                }
+
+                *pos_y_jug = *pos_y_jug + 1;
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == '*'){ //si tiene muro esa posicion, lo devuelvo a la posicion original
+                    *pos_y_jug = *pos_y_jug - 1; //lo muevo hacia arriba porque lo habia movido hacia abajo
+                }
+
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                    *pillado = 1;
+                }
+
+            }
+
+
+             if(tecla1 == 'l'){ //movimiento a la derecha, para ello, sumo 1 a las columnas (pos_x_jug)
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == 'M'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug2][*pos_x_jug2] = ' ';
+                }
+
+                *pos_x_jug2 = *pos_x_jug2 + 1;
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == '*'){//si tiene muro esa posicion, lo devuelvo a la posicion original
+                    *pos_x_jug2 = *pos_x_jug2 - 1; //lo muevo a la izquierda porque lo habia movido a la derecha
+                }
+
+            }
+
+            if(tecla1 == 'j'){ //movimiento a la izquierda, para ello resto 1 a las columnas (pos_x_jug)
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == 'M'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug2][*pos_x_jug2] = ' ';
+                }
+
+                *pos_x_jug2 = *pos_x_jug2 - 1;
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == '*'){
+                    *pos_x_jug2 = *pos_x_jug2 + 1;
+                }
+
+            }
+
+            if(tecla1 == 'i'){ //movimiento hacia arriba, para ello resto 1 a las filas (pos_y_jug)
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == 'M'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug2][*pos_x_jug2] = ' '; //cambia la posicion anterior del jugador si es un o por un espacio
+                }
+
+                *pos_y_jug2 = *pos_y_jug2 - 1;
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == '*'){ //si tiene muro esa posicion, lo devuelvo a la posicion original
+                    *pos_y_jug2 = *pos_y_jug2 + 1; //lo muevo hacia abajo porque lo habia movido hacia arriba
+                }
+
+            }
+
+            if(tecla1 == 'k'){ //movimiento hacia abajo, para ello sumo 1 a las filas (pos_y_jug)
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == 'M'){//para que no ponga el recorrido del jugador, solo la posicion actual
+                    laberinto1[*pos_y_jug2][*pos_x_jug2] = ' ';
+                }
+
+                *pos_y_jug2 = *pos_y_jug2 + 1;
+
+                if(laberinto1[*pos_y_jug2][*pos_x_jug2] == '*'){ //si tiene muro esa posicion, lo devuelvo a la posicion original
+                    *pos_y_jug2 = *pos_y_jug2 - 1; //lo muevo hacia arriba porque lo habia movido hacia abajo
+                }
+
+            }
+    }
+        }
+
+}
+
+```
+
+- ** Funciones para el laberinto con visión limitada:**
+```
+void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
+{
+    int salida = 0;//para que cuando encuentre la salida se incremente y termmine el juego
+
+    do{ //este bucle se va a ejecutar durante todo el juego, y es do while porque queremos que se inicie al menos una vez y luego continue
+        //dentro del bucle vamos a hacer 3 funciones:
+
+        imprime_laberintosinvision(lab,Y,X,j,pos_x_jug,pos_y_jug);
+         //para dibujar, imprimir, el laberinto en pantalla
+
+        entrada(lab, &pos_x_jug, &pos_y_jug, &salida);
+
+        //para verificar y modificar las posiciones
+        //necesitaremos que lo que se modifique dentro de la funcion, se modifique tambien fuera
+        //para modificar variables dentro y fuera de la funcion, haremos paso por referencia con punteros
+
+        actualiza(lab, pos_x_jug, pos_y_jug);
+        //para ir actualizando el laberinto cada vez que se modifica la posicion del jugador
+        //hasta que encuentre la salida
+
+    }while(salida == 0);
 }
 
 ```
