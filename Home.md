@@ -107,7 +107,7 @@ void juego(int lab[][X], int pos_x_jug, int pos_y_jug){
 
 }
 ```
-Esta será la función principal del juego del laberinto en modo individual, tiene un contador el cual se incrementa en caso de que el jugador encuentre la  salida, y un bucle do-while, ya que queremos que se ejecute al menos una vez hasta que el jugador encuentre la salida. 
+Esta será la función principal del juego del laberinto en modo individual, tiene un contador _salida_ el cual se incrementa en caso de que el jugador encuentre la salida, y un bucle do-while, ya que queremos que se ejecute al menos una vez hasta que el jugador encuentre la salida. 
 
 Cuando el jugador encuentra la salida, se incrementará la variable salida y con esto saldrá del bucle do-while, y terminará la ejecución de la función.
 
@@ -212,8 +212,8 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 ```
 void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_jug2, int pos_y_jug2){
-    int salida = 0; //para que cuando encuentre la salida se incremente y termmine el juego
-    int pillado = 0; //para que cuando le pille se incremente y termine el juego
+    int salida = 0;
+    int pillado = 0;
 
     do{ //este bucle se va a ejecutar durante todo el juego, y es do while porque queremos que se inicie al menos una vez y luego continue
 
@@ -228,6 +228,15 @@ void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_j
     }while(salida == 0 && pillado == 0); //se ejecuta el bucle mientras la salida valga 0 y pillado tambien
 }
 ```
+Esta función es semejante a la función _juego_ del modo individual, solo que ahora tendremos 2 contadores, el que teníamos para comprobar si el jugador ha encontrado la salida (_salida_), y otro contador para comprobar si el segundo jugador ha atrapado al primer jugador (_pillado_).
+
+Al igual que la función _juego_, está compuesta de 3 funciones, que son _imprime_laberinto_ , _entrada_multi_ y _actualiza_multi_.
+
+También se utiliza un bucle do-while dentro de la función, y saldrá del bucle bien cuando encuentre la salida y se incremente el contador _salida_, o bien cuando el segundo jugador atrape al primer jugador y se incremente el contador _pillado_.
+
+
+
+
 
 
 ```
