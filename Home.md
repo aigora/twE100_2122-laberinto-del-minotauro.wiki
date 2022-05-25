@@ -121,9 +121,11 @@ Cuando el jugador encuentra la salida, se incrementará la variable salida y con
 
 Esta función está compuesta a su vez de 3 funciones, que son _imprime_laberinto_, _entrada_ y _actualiza_.
 
-La función _imprime_laberinto_, está explicada mas arriba [en funciones para imprimir laberintos](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--funciones-para-imprimir-laberintos).
+La función _imprime_laberinto_, está explicada mas arriba en [funciones para imprimir laberintos](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--funciones-para-imprimir-laberintos).
 
-Por tanto, explicaremos las funciones _entrada_ y _actualiza_.
+Y la función _jugador1_ también está explicada arriba, en [utilizamos una función para cada jugador](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--utilizamos-una-funci%C3%B3n-para-cada-jugador).
+
+Por tanto, explicaremos la función _entrada_.
 
 ### - Función _entrada_:
 ```
