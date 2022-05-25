@@ -6,9 +6,10 @@ En este programa, podrás divertirte a la vez que mejoras tus capacidades orient
 Además podrás disfrutarlo también con otra persona en el modo multijugador
 
 ## Ejecución del programa
-La ejecución del programa es la siguiente:
+La ejecución del programa es la siguiente:    
 
-
+  
+  
 
 
 
@@ -18,7 +19,7 @@ La ejecución del programa es la siguiente:
 Las funciones que hemos utilizado en el programa son las siguientes:
 
 
-- **Utilizamos una función para cada jugador:** 
+### - **Utilizamos una función para cada jugador:** 
 ```
 void jugador1(int lab[][X], int pos_x_jug, int pos_y_jug){
     lab[pos_y_jug][pos_x_jug] = 'o';
@@ -39,7 +40,7 @@ Esta función se usará únicamente en el modo multijugador.
 
 
 
-- **Funciones para imprimir laberintos:**
+### - **Funciones para imprimir laberintos:**
 
 ```
 void imprime_laberinto(int lab[][X],int f,int c){
@@ -83,7 +84,7 @@ Mediante esta función se imprimirá por pantalla únicamente la parte del laber
 
 
 
-- **Utilizamos una función para el modo de juego individual:**
+### - **Utilizamos una función para el modo de juego individual:**
 
 ```
 void juego(int lab[][X], int pos_x_jug, int pos_y_jug){
@@ -208,7 +209,7 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 
 
-- **Utilizamos otra función para el modo multijugador:**
+### - **Utilizamos otra función para el modo multijugador:**
 
 ```
 void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_jug2, int pos_y_jug2){
@@ -413,7 +414,7 @@ void actualiza_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos
 
 
 
-- **Funciones para el laberinto con visión limitada:**
+### - **Funciones para el laberinto con visión limitada:**
 ```
 void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
 {
