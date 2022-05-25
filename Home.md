@@ -36,7 +36,8 @@ void jugador2(int laberinto1[Y][X],int pos_x_jug2, int pos_y_jug2){
 ```
 Como vemos en el fragmento de código anterior, el símbolo del jugador 2 será la letra M que hará referencia al minotauro.
 El funcionamiento de esta función será exactamente igual a la función *jugador1*, solo que en este caso cambiará la posición del laberinto que le pasamos a la función por la letra M.
-Esta función se usará únicamente en el modo multijugador. 
+
+Esta función se utilizará únicamente en el modo multijugador, y no se utiliza la función _jugador1_ para asignarle un símbolo distinto al jugador 2, y poder diferenciar fácilmente cuál es cada jugador. 
 
 
 
@@ -90,7 +91,7 @@ Al igual que la función _imprime_laberinto_, para usarla hay que pasarle el lab
 
 
 
-### - **Utilizamos una función para el modo de juego individual:**
+### - **Funciones modo de juego individual:**
 
 ```
 void juego(int lab[][X], int pos_x_jug, int pos_y_jug){
@@ -120,10 +121,11 @@ Cuando el jugador encuentra la salida, se incrementará la variable salida y con
 
 Esta función está compuesta a su vez de 3 funciones, que son _imprime_laberinto_, _entrada_ y _actualiza_.
 
+La función _imprime_laberinto_, está explicada mas arriba [en funciones para imprimir laberintos](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--funciones-para-imprimir-laberintos).
 
+Por tanto, explicaremos las funciones _entrada_ y _actualiza_.
 
-
-
+### - Función _entrada_:
 ```
 void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
     char tecla; //para almacenar la orden de movimiento del usuario
@@ -209,8 +211,15 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 ```
 
+### - Función _actualiza_:
 
+```
+void actualiza(int lab[][X], int pos_x_jug, int pos_y_jug){
+    jugador1(lab, pos_x_jug, pos_y_jug); //hace llamada a la funcion jugador, para actualizar su posicion, es decir, la nueva posicion de 'o'
+}
+```
 
+Esta función se encarga de actualizar la posición del jugador en el laberinto, es decir, proporciona la nueva posición a la función _jugador1_
 
 
 
@@ -414,13 +423,11 @@ void actualiza_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos
 }
 ```
 
+Esta función tal y como su nombre indica se utiliza para actualizar el laberinto, dando las nuevas posiciones a la función de cada jugador, en este caso, a diferencia de la función _actualiza_, hace llamadas a las funciones _jugador1_ y _jugador2_, ya que al tratarse del modo multijugador, tendrá que actualizar las posiciones de los 2 jugadores, pasando a sus respectivas funciones su posición y el mapa del laberinto.
 
 
 
-
-
-
-### - **Funciones para el laberinto con visión limitada:**
+### - **Función para el laberinto con visión limitada:**
 ```
 void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
 {
@@ -443,27 +450,6 @@ void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
         //hasta que encuentre la salida
 
     }while(salida == 0);
-}
-
-```
-
-
-
-```
-void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_jug,int pos_y_jug)
-{
-    system("cls");//para que borre el mapa anterior de la pantalla e imprima el actualizado
-   printf("Bien jugado, para tener %i a%cos no esta mal :) Pasemos al siguiente laberinto, ahora con vision reducida...\n",j[0].edad,164);
-    int i,l;
-
-    for(i=pos_y_jug-2;i<=pos_y_jug+2; i++){
-        for(l=pos_x_jug-2; l<=pos_x_jug+2; l++){
-            printf("%c ",lab[i][l]);
-        }
-        printf("\n");
-    }
-
-    printf("\n");
 }
 
 ```
