@@ -8,6 +8,12 @@ Además podrás disfrutarlo también con otra persona en el modo multijugador
 ## Ejecución del programa
 La ejecución del programa es la siguiente:
 
+
+
+
+
+
+
 ## Funciones del programa
 Las funciones que hemos utilizado en el programa son las siguientes:
 
@@ -186,6 +192,10 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 }
 
 ```
+
+
+
+
 
 - **Utilizamos otra función para el modo multijugador:**
 
@@ -376,6 +386,11 @@ void actualiza_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos
     jugador2(laberinto1, pos_x_jug2, pos_y_jug2);
 }
 ```
+
+
+
+
+
 
 
 - **Funciones para el laberinto con visión limitada:**
