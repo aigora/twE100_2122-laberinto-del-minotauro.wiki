@@ -79,6 +79,7 @@ void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_
     printf("\n");
 }
 ```
+Mediante esta función se imprimirá por pantalla únicamente la parte del laberinto más próxima al jugador, es decir, únicamente se  verá por pantalla lo que rodea al jugador en cada momento.
 
 
 
@@ -86,9 +87,9 @@ void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_
 
 ```
 void juego(int lab[][X], int pos_x_jug, int pos_y_jug){
-    int salida = 0; //para que cuando encuentre la salida se incremente y termmine el juego
+    int salida = 0;
 
-    do{ //este bucle se va a ejecutar durante todo el juego, y es do while porque queremos que se inicie al menos una vez y luego continue
+    do{
         //dentro del bucle vamos a hacer 3 funciones:
 
         imprime_laberinto(lab,Y,X); //para dibujar, imprimir, el laberinto en pantalla
@@ -102,10 +103,18 @@ void juego(int lab[][X], int pos_x_jug, int pos_y_jug){
         //para ir actualizando el laberinto cada vez que se modifica la posicion del jugador
         //hasta que encuentre la salida
 
-    }while(salida == 0); //se ejecuta el bucle mientras la salida valga 0, es decir, mientras no se haya incrementado y por tanto no haya encontrado la salida
+    }while(salida == 0);
 
 }
 ```
+Esta será la función principal del juego del laberinto en modo individual, tiene un contador el cual se incrementa en caso de que el jugador encuentre la  salida, y un bucle do-while, ya que queremos que se ejecute al menos una vez hasta que el jugador encuentre la salida. 
+
+Cuando el jugador encuentra la salida, se incrementará la variable salida y con esto saldrá del bucle do-while, y terminará la ejecución de la función.
+
+Esta función está compuesta a su vez de 3 funciones, que son _imprime_laberinto_, _entrada_ y _actualiza_.
+
+
+
 
 
 ```
@@ -192,6 +201,8 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 }
 
 ```
+
+
 
 
 
