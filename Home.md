@@ -61,7 +61,11 @@ void imprime_laberinto(int lab[][X],int f,int c){
 
 }
 ```
-Esta primera función como su nombre indica imprimirá los laberintos por pantalla cada vez que realicemos un movimiento con el jugador, para saber que estamos haciendo en cada momento y por donde vamos.
+Esta primera función como su nombre indica imprimirá los laberintos por pantalla cada vez que realicemos un movimiento con el jugador, para saber que estamos haciendo en cada momento y por donde vamos.  
+
+Para utilizar esta función, tendremos que pasarle el laberinto y sus dimensiones.  
+  
+
 
 ```
 void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_jug,int pos_y_jug)
@@ -81,6 +85,8 @@ void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_
 }
 ```
 Mediante esta función se imprimirá por pantalla únicamente la parte del laberinto más próxima al jugador, es decir, únicamente se  verá por pantalla lo que rodea al jugador en cada momento.
+
+Al igual que la función _imprime_laberinto_, para usarla hay que pasarle el laberinto y sus dimensiones. 
 
 
 
@@ -209,7 +215,7 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 
 
-### - **Utilizamos otra función para el modo multijugador:**
+### - **Funciones para el modo multijugador:**
 
 ```
 void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_jug2, int pos_y_jug2){
