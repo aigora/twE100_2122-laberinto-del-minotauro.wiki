@@ -106,8 +106,8 @@ void juego(int lab[][X], int pos_x_jug, int pos_y_jug){
         //para verificar y modificar las posiciones
         //necesitaremos que lo que se modifique dentro de la funcion, se modifique tambien fuera
         //para modificar variables dentro y fuera de la funcion, haremos paso por referencia con punteros
-
-        actualiza(lab, pos_x_jug, pos_y_jug);
+        
+        jugador1(lab, pos_x_jug, pos_y_jug);
         //para ir actualizando el laberinto cada vez que se modifica la posicion del jugador
         //hasta que encuentre la salida
 
@@ -125,7 +125,7 @@ La función _imprime_laberinto_, está explicada mas arriba en [funciones para i
 
 Y la función _jugador1_ también está explicada arriba, en [utilizamos una función para cada jugador](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--utilizamos-una-funci%C3%B3n-para-cada-jugador).
 
-Por tanto, explicaremos la función _entrada_.
+Por tanto, explicaremos la función _entrada_:
 
 ### - Función _entrada_:
 ```
@@ -140,7 +140,7 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
         if(lab[*pos_y_jug + 1][*pos_x_jug + 1] == '\0'){ //compruebo que no ha encontrado la salida
             //sumo 1 a la posicion de x y de y, para que al encontrar la salida termine, cuando este justo antes del caracter de finalizacion de cadena
-            //si quito el +1, en la pos_y y en la pos_x, no termina al encontrar la salida
+       
             *salida = 1;
         }
 
@@ -213,15 +213,7 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 ```
 
-### - Función _actualiza_:
-
-```
-void actualiza(int lab[][X], int pos_x_jug, int pos_y_jug){
-    jugador1(lab, pos_x_jug, pos_y_jug); //hace llamada a la funcion jugador, para actualizar su posicion, es decir, la nueva posicion de 'o'
-}
-```
-
-Esta función se encarga de actualizar la posición del jugador en el laberinto, es decir, proporciona la nueva posición a la función _jugador1_
+Para actualizar la posición del jugador en el laberinto, se proporciona la nueva posición a la función _jugador1_
 
 
 
@@ -239,8 +231,9 @@ void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_j
 
         entrada_multi(laberinto1, &pos_x_jug, &pos_y_jug, &salida, &pos_x_jug2, &pos_y_jug2, &pillado);
         //para verificar y modificar las posiciones
-
-        actualiza_multi(laberinto1, pos_x_jug, pos_y_jug, pos_x_jug2, pos_y_jug2);
+        
+        jugador1(laberinto1, pos_x_jug, pos_y_jug);
+        jugador2(laberinto1, pos_x_jug2, pos_y_jug2);
         //para ir actualizando el laberinto cada vez que se modifica la posicion de los jugadores
 
     }while(salida == 0 && pillado == 0); //se ejecuta el bucle mientras la salida valga 0 y pillado tambien
@@ -268,9 +261,8 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
             *salida = 1;
         }
 
-
-        //condiciones para pillar??
-        else if(laberinto1[*pos_y_jug2][*pos_x_jug2] ==  laberinto1[*pos_y_jug][*pos_x_jug]){ //si lo atraviesa no pilla
+  
+        else if(laberinto1[*pos_y_jug2][*pos_x_jug2] ==  laberinto1[*pos_y_jug][*pos_x_jug]){
                 *pillado = 1;
             }
 
@@ -418,15 +410,6 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
 
 ```
 
-```
-void actualiza_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_jug2, int pos_y_jug2){
-    jugador1(laberinto1, pos_x_jug, pos_y_jug); //hace llamada a la funcion jugador, para actualizar su posicion, es decir, la nueva posicion de 'o'
-    jugador2(laberinto1, pos_x_jug2, pos_y_jug2);
-}
-```
-
-Esta función tal y como su nombre indica se utiliza para actualizar el laberinto, dando las nuevas posiciones a la función de cada jugador, en este caso, a diferencia de la función _actualiza_, hace llamadas a las funciones _jugador1_ y _jugador2_, ya que al tratarse del modo multijugador, tendrá que actualizar las posiciones de los 2 jugadores, pasando a sus respectivas funciones su posición y el mapa del laberinto.
-
 
 
 ### - **Función para el laberinto con visión limitada:**
@@ -447,7 +430,7 @@ void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
         //necesitaremos que lo que se modifique dentro de la funcion, se modifique tambien fuera
         //para modificar variables dentro y fuera de la funcion, haremos paso por referencia con punteros
 
-        actualiza(lab, pos_x_jug, pos_y_jug);
+        jugador1(lab, pos_x_jug, pos_y_jug);
         //para ir actualizando el laberinto cada vez que se modifica la posicion del jugador
         //hasta que encuentre la salida
 
