@@ -29,6 +29,22 @@ Esto lo hemos utilizado para que no saliera directamente el laberinto borrando t
 Cuando encuentras la salida del primer laberinto, aparece el siguiente de más dificultad, del cual el usuario no puede ver su totalidad, sino que se tiene que ir moviendo y solo va a poder ver las coordenadas que están alrededor de su posición.
 ![image](https://user-images.githubusercontent.com/79969797/170557383-21515689-22e9-47ca-9a59-991978a7ae22.png)
 
+Al terminar este laberinto, finaliza el modo individual y se le da otra vez la oportunidad al usuario de elegir opción en el menú del juego.
+![image](https://user-images.githubusercontent.com/79969797/170558972-61e6f42c-ad2e-40f7-b6e2-db1718c3fafe.png)
+
+Cuando el usuario pulsa 4, el programa lee el fichero que almacena diferentes nombres de juegos que están relacionados con laberintos y te vuelve a mostrar el menú.
+![image](https://user-images.githubusercontent.com/79969797/170559359-33d9aaa9-1bc8-4112-acc0-1f97479188c1.png)
+
+Por último; la última opción del menú, si el usuario pulsa el 5, el bucle si cierra y el programa termina.
+![image](https://user-images.githubusercontent.com/79969797/170559622-be61cb7c-c2a4-4c64-9254-4490419ee03d.png)
+
+Si para elegir opción en el menú el usuario introduce un número que no es ninguna de ellas, el programa imprimirá por pantalla que es una opción no válida y volverá a repetir el menú hasta que se introduzca un número válido.
+![image](https://user-images.githubusercontent.com/79969797/170560257-87ab54a1-862f-4d2b-bac3-12fe4fb8fcf0.png)
+
+
+
+
+
 
 
 
