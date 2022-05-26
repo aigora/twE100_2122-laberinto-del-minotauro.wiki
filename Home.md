@@ -13,6 +13,10 @@ La ejecución del programa es la siguiente:
 Si el usuario pulsa 1, se ejecuta el fichero que explica la dinámica del juego y vuelve a mostrar el menú.
 ![image](https://user-images.githubusercontent.com/79969797/170552957-03491561-fa78-41b5-988a-e8ca3f325fef.png)
 
+Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo jugador también su nombre, edad y usuario usando el vector de estructura que se utiliza tanto para pedir los datos al usuario 2 como al usuario 1. Después de eso, se inicia el laberinto multijugador.
+![image](https://user-images.githubusercontent.com/79969797/170553755-881e317b-5ed3-4d32-add7-441fd83d9f54.png)
+![image](https://user-images.githubusercontent.com/79969797/170554049-6a84f1c7-18fe-47da-947c-115f11a972ec.png)
+
 
  
 
