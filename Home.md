@@ -17,6 +17,20 @@ Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo juga
 ![image](https://user-images.githubusercontent.com/79969797/170553755-881e317b-5ed3-4d32-add7-441fd83d9f54.png)
 ![image](https://user-images.githubusercontent.com/79969797/170554049-6a84f1c7-18fe-47da-947c-115f11a972ec.png)
 
+Cuando se termina el mapa multijugador, se vuelve a dejar de nuevo e menú para que el usuario escoja otra opción o vuelva a repetir con la misma.
+![image](https://user-images.githubusercontent.com/79969797/170555495-43a1b801-1721-439c-9796-a50d3ac9a570.png)
+
+Si eliges la opción 3 en dicho menú, se inicia el modo individual, en el que primeramente te sale esto:
+![image](https://user-images.githubusercontent.com/79969797/170556224-55eaa779-59a6-45c7-9236-cab47b59a03f.png)
+
+Esto lo hemos utilizado para que no saliera directamente el laberinto borrando todo, sino que primero le introducimos en el juego y pausamos el programa con el scanf hasta que el usuario decida comenzar. Cuando este pulsa una letra y enter, aparece el laberinto del cual tendrá que buscar la salida pudiendo verlo completamente.
+![image](https://user-images.githubusercontent.com/79969797/170556694-fafc8529-b0f9-4345-90db-8a4c7f29ee1d.png)
+
+Cuando encuentras la salida del primer laberinto, aparece el siguiente de más dificultad, del cual el usuario no puede ver su totalidad, sino que se tiene que ir moviendo y solo va a poder ver las coordenadas que están alrededor de su posición.
+![image](https://user-images.githubusercontent.com/79969797/170557383-21515689-22e9-47ca-9a59-991978a7ae22.png)
+
+
+
 
  
 
