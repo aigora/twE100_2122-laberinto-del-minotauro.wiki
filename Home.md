@@ -10,7 +10,9 @@ La ejecución del programa es la siguiente:
    Para empezar, se pide al usuario su nombre, edad y un nombre de usuario. Después de esto, aparece el menú para que se elija la opción que se prefiera.
 ![usuario y menu](https://user-images.githubusercontent.com/79969797/170550898-b17a9401-43d6-4146-9de8-fdb3df789ede.png)
 
-Si el usuario pulsa 1, se ejecuta el fichero que explica la dinámica del juego.
+Si el usuario pulsa 1, se ejecuta el fichero que explica la dinámica del juego y vuelve a mostrar el menú.
+![image](https://user-images.githubusercontent.com/79969797/170552957-03491561-fa78-41b5-988a-e8ca3f325fef.png)
+
 
  
 
