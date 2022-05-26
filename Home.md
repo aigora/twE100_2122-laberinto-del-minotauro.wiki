@@ -6,7 +6,10 @@ En este programa, podrás divertirte a la vez que mejoras tus capacidades orient
 Además podrás disfrutarlo también con otra persona en el modo multijugador
 
 ## Ejecución del programa
-La ejecución del programa es la siguiente:    
+La ejecución del programa es la siguiente:
+   
+![usuario y menu](https://user-images.githubusercontent.com/79969797/170550898-b17a9401-43d6-4146-9de8-fdb3df789ede.png)
+ 
 
   
   
