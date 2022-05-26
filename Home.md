@@ -7,7 +7,7 @@ Además podrás disfrutarlo también con otra persona en el modo multijugador
 
 ## Ejecución del programa
 La ejecución del programa es la siguiente:
-   
+   Para empezar, se pide al usuario su nombre, edad y un nombre de usuario. Después de esto, aparece el menú para que se elija la opción que se prefiera.
 ![usuario y menu](https://user-images.githubusercontent.com/79969797/170550898-b17a9401-43d6-4146-9de8-fdb3df789ede.png)
  
 
