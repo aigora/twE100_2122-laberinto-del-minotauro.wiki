@@ -161,7 +161,7 @@ Esta será la función principal del juego del laberinto en modo individual, tie
 
 Cuando el jugador encuentra la salida, se incrementará la variable salida y con esto saldrá del bucle do-while, y terminará la ejecución de la función.
 
-Esta función está compuesta a su vez de 3 funciones, que son _imprime_laberinto_, _entrada_ y _actualiza_.
+Esta función está compuesta a su vez de 3 funciones, que son _imprime_laberinto_, _entrada_ y _jugador1_.
 
 La función _imprime_laberinto_, está explicada mas arriba en [funciones para imprimir laberintos](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--funciones-para-imprimir-laberintos).
 
@@ -255,7 +255,7 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 ```
 
-Para actualizar la posición del jugador en el laberinto, se proporciona la nueva posición a la función _jugador1_
+Para actualizar la posición del jugador en el laberinto, se proporciona la nueva posición a la función _jugador1_. Es básicamente la función que hace que se mueva por dentro del laberinto según desee el usuario, presionando distintas teclas para ir hacia arriba, hacia la derecha, hacia la izquierda o hacia abajo.
 
 
 
@@ -451,10 +451,11 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
 }
 
 ```
-
+Esta función es semejante a la función _entrada_ para el modo de un solo jugador. Sin embargo, esta añade nuevas funcionalidades para que el segundo usuario pueda moverse a través del laberinto a la vez que lo hace el primer usuario (se añaden nuevas teclas que están asociadas al movimiento del jugador 2).
 
 
 ### - **Función para el laberinto con visión limitada:**
+
 ```
 void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
 {
@@ -480,3 +481,4 @@ void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
 }
 
 ```
+Esta función es análoga a la que se usa para el primer laberinto pero en vez de llamar a la función _imprime_laberinto_ llama a _imprime_laberintosinvision_, consiguiendo así que el laberinto se vaya actualizando viendo simplemente las coordenadas que se encuentran alrededor de la posición del jugador.
