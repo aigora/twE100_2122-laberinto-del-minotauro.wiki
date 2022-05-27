@@ -7,7 +7,8 @@ Además podrás disfrutarlo también con otra persona en el modo multijugador
 
 ## Ejecución del programa
 La ejecución del programa es la siguiente:
-   Para empezar, se pide al usuario su nombre, edad y un nombre de usuario. Después de esto, aparece el menú para que se elija la opción que se prefiera.
+  
+ Para empezar, se pide al usuario su nombre, edad y un nombre de usuario. Después de esto, aparece el menú para que se elija la opción que se prefiera.
 ![usuario y menu](https://user-images.githubusercontent.com/79969797/170550898-b17a9401-43d6-4146-9de8-fdb3df789ede.png)
 
 Si el usuario pulsa 1, se ejecuta el fichero que explica la dinámica del juego y vuelve a mostrar el menú.
@@ -17,13 +18,13 @@ Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo juga
 ![image](https://user-images.githubusercontent.com/79969797/170553755-881e317b-5ed3-4d32-add7-441fd83d9f54.png)
 ![image](https://user-images.githubusercontent.com/79969797/170554049-6a84f1c7-18fe-47da-947c-115f11a972ec.png)
 
-Cuando se termina el mapa multijugador, se vuelve a dejar de nuevo e menú para que el usuario escoja otra opción o vuelva a repetir con la misma.
+Cuando se termina el mapa multijugador, vuelve de nuevo al menú para que el usuario escoja otra opción o vuelva a repetir con la misma.
 ![image](https://user-images.githubusercontent.com/79969797/170555495-43a1b801-1721-439c-9796-a50d3ac9a570.png)
 
 Si eliges la opción 3 en dicho menú, se inicia el modo individual, en el que primeramente te sale esto:
 ![image](https://user-images.githubusercontent.com/79969797/170556224-55eaa779-59a6-45c7-9236-cab47b59a03f.png)
 
-Esto lo hemos utilizado para que no saliera directamente el laberinto borrando todo, sino que primero le introducimos en el juego y pausamos el programa con el scanf hasta que el usuario decida comenzar. Cuando este pulsa una letra y enter, aparece el laberinto del cual tendrá que buscar la salida pudiendo verlo completamente.
+Esto lo hemos utilizado para que no saliera directamente el laberinto borrando todo, sino que primero le introducimos en el juego y pausamos el programa con scanf hasta que el usuario decida comenzar. Cuando el usuario pulsa una letra y después enter, aparece el laberinto del cual tendrá que buscar la salida pudiendo verlo completamente.
 ![image](https://user-images.githubusercontent.com/79969797/170556694-fafc8529-b0f9-4345-90db-8a4c7f29ee1d.png)
 
 Cuando encuentras la salida del primer laberinto, aparece el siguiente de más dificultad, del cual el usuario no puede ver su totalidad, sino que se tiene que ir moviendo y solo va a poder ver las coordenadas que están alrededor de su posición.
@@ -36,9 +37,11 @@ Cuando el usuario pulsa 4, el programa lee el fichero que almacena diferentes no
 ![image](https://user-images.githubusercontent.com/79969797/170559359-33d9aaa9-1bc8-4112-acc0-1f97479188c1.png)
 
 Por último; la última opción del menú, si el usuario pulsa el 5, el bucle si cierra y el programa termina.
+
 ![image](https://user-images.githubusercontent.com/79969797/170559622-be61cb7c-c2a4-4c64-9254-4490419ee03d.png)
 
 Si para elegir opción en el menú el usuario introduce un número que no es ninguna de ellas, el programa imprimirá por pantalla que es una opción no válida y volverá a repetir el menú hasta que se introduzca un número válido.
+
 ![image](https://user-images.githubusercontent.com/79969797/170560257-87ab54a1-862f-4d2b-bac3-12fe4fb8fcf0.png)
 
 
@@ -129,7 +132,7 @@ void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_
 ```
 Mediante esta función se imprimirá por pantalla únicamente la parte del laberinto más próxima al jugador, es decir, únicamente se  verá por pantalla lo que rodea al jugador en cada momento.
 
-Al igual que la función _imprime_laberinto_, para usarla hay que pasarle el laberinto y sus dimensiones. 
+Para usarla hay que pasarle el laberinto y sus dimensiones, tal y como hacíamos en la función _imprime_laberinto_, pero también será necesario pasarle la posición del jugador en cada momento. 
 
 
 
@@ -255,7 +258,11 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 ```
 
-Para actualizar la posición del jugador en el laberinto, se proporciona la nueva posición a la función _jugador1_. Es básicamente la función que hace que se mueva por dentro del laberinto según desee el usuario, presionando distintas teclas para ir hacia arriba, hacia la derecha, hacia la izquierda o hacia abajo.
+Es básicamente la función que hace que se mueva por dentro del laberinto según desee el usuario, presionando distintas teclas para ir hacia arriba, hacia la derecha, hacia la izquierda o hacia abajo.
+
+Para actualizar la posición del jugador en el laberinto, se proporciona la nueva posición a la función _jugador1_.
+
+También cambia el contenido de la posición inicial del jugador, anterior al movimiento, por un espacio, para que no quede rastro del camino seguido por el jugador, sino solo la posición en que se encuentra el jugador en ese momento. 
 
 
 
@@ -283,9 +290,11 @@ void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_j
 ```
 Esta función es semejante a la función _juego_ del modo individual, solo que ahora tendremos 2 contadores, el que teníamos para comprobar si el jugador ha encontrado la salida (_salida_), y otro contador para comprobar si el segundo jugador ha atrapado al primer jugador (_pillado_).
 
-Al igual que la función _juego_, está compuesta de 3 funciones, que son _imprime_laberinto_ , _entrada_multi_ y _actualiza_multi_.
+Al igual que la función _juego_, está compuesta de otras funciones, que son _imprime_laberinto_ , _entrada_multi_ y por último las funciones _jugador1_ y _jugador2_, ya que esta vez tendrá que modificar y por tanto ir actualizando las posiciones de 2 jugadores.
 
 También se utiliza un bucle do-while dentro de la función, y saldrá del bucle bien cuando encuentre la salida y se incremente el contador _salida_, o bien cuando el segundo jugador atrape al primer jugador y se incremente el contador _pillado_.
+
+Las funciones [jugador1, jugador 2](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--utilizamos-una-funci%C3%B3n-para-cada-jugador) e [imprime_laberinto](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--funciones-para-imprimir-laberintos) están explicadas arriba, por tanto explicaremos la función _entrada_multi_
 
 
 
@@ -482,3 +491,5 @@ void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
 
 ```
 Esta función es análoga a la que se usa para el primer laberinto pero en vez de llamar a la función _imprime_laberinto_ llama a _imprime_laberintosinvision_, consiguiendo así que el laberinto se vaya actualizando viendo simplemente las coordenadas que se encuentran alrededor de la posición del jugador.
+
+Las funciones que utiliza esta función son [jugador1](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--utilizamos-una-funci%C3%B3n-para-cada-jugador), [entrada](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--funci%C3%B3n-entrada) e [imprime_laberintosinvision](https://github.com/aigora/twE100_2122-laberinto-del-minotauro/wiki#--funciones-para-imprimir-laberintos)
