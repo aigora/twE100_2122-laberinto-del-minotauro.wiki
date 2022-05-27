@@ -32,6 +32,10 @@ Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo juga
 ![image](https://user-images.githubusercontent.com/79969797/170765655-bdea9545-60bf-4c2d-bd9c-31c7e6030fe1.png)
 ![image](https://user-images.githubusercontent.com/79969797/170765767-1bda90bd-fad5-4fe5-b6bd-a38ab341621f.png)
 
+Si el jugador 2 decide introducir sus propios datos:
+![image](https://user-images.githubusercontent.com/79969797/170766320-aae447b0-ab3d-478d-ac78-17aa7d9f2ec0.png)
+
+
 Cuando se pulsa una tecla y enter, comienza el juego multijugador y aparece el laberinto en el que los dos usuarios podrán interactuar
 ![image](https://user-images.githubusercontent.com/79969797/170765980-7a82f909-3007-494a-ae0c-b795d6b4195b.png)
 
