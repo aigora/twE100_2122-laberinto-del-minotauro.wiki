@@ -19,7 +19,7 @@ Si se marca un numero que no tiene asignado un usuario, el programa te dirá que
 Sin embargo, si eliges una opción válida:
 ![image](https://user-images.githubusercontent.com/79969797/170764369-4872121d-ed38-4412-93c0-31f42a0c14e3.png)
 
-Volviendo atrás, si el usuario decide pulsar 2 y utilizar sus propios datos, el programa les pedirá y posteriormente preguntará si se quieren guardar en el fichero que almacena los distintos usuarios.
+Volviendo atrás, si el usuario decide pulsar 2 y utilizar sus propios datos, el programa le pedirá introducir dichos datos y posteriormente preguntará si los quiere guardar en el fichero que almacena los distintos usuarios.
 ![image](https://user-images.githubusercontent.com/79969797/170764752-33189573-7d79-49c0-94b0-bb9750da94f3.png)
 
 Tanto si se decide guardar como no, lo siguiente que hace el programa es mostrarte el menú del juego para comenzar a jugar
@@ -28,7 +28,7 @@ Tanto si se decide guardar como no, lo siguiente que hace el programa es mostrar
 Si el usuario pulsa 1, se ejecuta el fichero que explica la dinámica del juego y vuelve a mostrar el menú.
 ![image](https://user-images.githubusercontent.com/79969797/170552957-03491561-fa78-41b5-988a-e8ca3f325fef.png)
 
-Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo jugador una decisión análoga a la que se le pidió al primero. El segundo usuario decidirá si escoger un usuario genérico que se encuentre en el fichero o compartir sus propios datos. Si anteriormente el jugador 1 guardó su perfil, el jugador 2 verá lo verá en la lista ya que ya estará guardado en el fichero.
+Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo jugador una decisión análoga a la que se le pidió al primero. El segundo usuario decidirá si escoger un usuario genérico que se encuentre en el fichero o compartir sus propios datos. Si anteriormente el jugador 1 guardó su perfil, el jugador 2 lo verá en la lista ya que ya estará guardado en el fichero.
 ![image](https://user-images.githubusercontent.com/79969797/170765655-bdea9545-60bf-4c2d-bd9c-31c7e6030fe1.png)
 ![image](https://user-images.githubusercontent.com/79969797/170765767-1bda90bd-fad5-4fe5-b6bd-a38ab341621f.png)
 
@@ -57,7 +57,7 @@ Al terminar este laberinto, finaliza el modo individual y se le da otra vez la o
 Cuando el usuario pulsa 4, el programa lee el fichero que almacena diferentes nombres de juegos que están relacionados con laberintos y te vuelve a mostrar el menú.
 ![image](https://user-images.githubusercontent.com/79969797/170559359-33d9aaa9-1bc8-4112-acc0-1f97479188c1.png)
 
-Por último; la última opción del menú, si el usuario pulsa el 5, el bucle si cierra y el programa termina.
+Por último; la última opción del menú, si el usuario pulsa el 5, el bucle se cierra y el programa termina.
 
 ![image](https://user-images.githubusercontent.com/79969797/170559622-be61cb7c-c2a4-4c64-9254-4490419ee03d.png)
 
@@ -93,7 +93,7 @@ void jugador1(int lab[][X], int pos_x_jug, int pos_y_jug){
 ```
 Como se puede ver en el código anterior, el símbolo del jugador 1 será la letra o.
 Esta función se utilizará tanto en el modo de juego individual como en el modo multijugador, y para usarla habrá que pasarle el nombre de la matriz que contiene el mapa del laberinto, y la posición del jugador.
-Lo que hará esta función es cambiar el contenido del laberinto que está en la posición que le hemos pasado a la función por el símbolo del jugador, es decir, lo cambia por la letra o.
+Lo que hará esta función es cambiar el contenido del laberinto que está en la posición que le hemos pasado a la función, por el símbolo del jugador, es decir, lo cambia por la letra o.
 
 ```
 void jugador2(int laberinto1[Y][X],int pos_x_jug2, int pos_y_jug2){
@@ -151,7 +151,7 @@ void imprime_laberintosinvision(int lab[][58],int f,int c,jugador j[],int pos_x_
     printf("\n");
 }
 ```
-Mediante esta función se imprimirá por pantalla únicamente la parte del laberinto más próxima al jugador, es decir, únicamente se  verá por pantalla lo que rodea al jugador en cada momento.
+Mediante esta función se imprimirá por pantalla únicamente la parte del laberinto más próxima al jugador, es decir, únicamente se verá por pantalla lo que rodea al jugador en cada momento.
 
 Para usarla hay que pasarle el laberinto y sus dimensiones, tal y como hacíamos en la función _imprime_laberinto_, pero también será necesario pasarle la posición del jugador en cada momento. 
 
@@ -279,7 +279,7 @@ void entrada(int lab[][X], int *pos_x_jug, int *pos_y_jug, int *salida){
 
 ```
 
-Es básicamente la función que hace que se mueva por dentro del laberinto según desee el usuario, presionando distintas teclas para ir hacia arriba, hacia la derecha, hacia la izquierda o hacia abajo.
+Es básicamente la función que hace que se mueva el jugador por dentro del laberinto según desee el usuario, presionando distintas teclas para ir hacia arriba, hacia la derecha, hacia la izquierda o hacia abajo.
 
 Para actualizar la posición del jugador en el laberinto, se proporciona la nueva posición a la función _jugador1_.
 
@@ -306,7 +306,7 @@ void juego_multi(int laberinto1[Y][X], int pos_x_jug, int pos_y_jug, int pos_x_j
         jugador2(laberinto1, pos_x_jug2, pos_y_jug2);
         //para ir actualizando el laberinto cada vez que se modifica la posicion de los jugadores
 
-    }while(salida == 0 && pillado == 0); //se ejecuta el bucle mientras la salida valga 0 y pillado tambien
+    }while(salida == 0 && pillado == 0); //se ejecuta el bucle mientras salida valga 0 y pillado tambien
 }
 ```
 Esta función es semejante a la función _juego_ del modo individual, solo que ahora tendremos 2 contadores, el que teníamos para comprobar si el jugador ha encontrado la salida (_salida_), y otro contador para comprobar si el segundo jugador ha atrapado al primer jugador (_pillado_).
@@ -339,7 +339,7 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
             }
 
 
-        else{ //si no ha encontrado la salida, pide orden de movimiento al jugador
+        else{ //si no ha encontrado la salida y el otro jugador no le ha pillado, pide orden de movimiento al jugador
 
             do{ //utilizo un do-while para asegurar que lo que ha introducido el usuario es correcto
 
@@ -359,7 +359,7 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
                     *pos_x_jug = *pos_x_jug - 1; //lo muevo a la izquierda porque lo habia movido a la derecha
                 }
 
-                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del minotauro, pillado!!
                     *pillado = 1;
                 }
 
@@ -377,7 +377,7 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
                     *pos_x_jug = *pos_x_jug + 1;
                 }
 
-                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del minotauro, pillado!!
                     *pillado = 1;
                 }
 
@@ -395,7 +395,7 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
                     *pos_y_jug = *pos_y_jug + 1; //lo muevo hacia abajo porque lo habia movido hacia arriba
                 }
 
-                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del minotauro pillado!!
                     *pillado = 1;
                 }
 
@@ -413,7 +413,7 @@ void entrada_multi(int laberinto1[Y][X], int *pos_x_jug, int *pos_y_jug, int *sa
                     *pos_y_jug = *pos_y_jug - 1; //lo muevo hacia arriba porque lo habia movido hacia abajo
                 }
 
-                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del monstruo, pillado!!
+                if(laberinto1[*pos_y_jug][*pos_x_jug] == 'M'){ //si en al moverse esta en la posicion del minotauro, pillado!!
                     *pillado = 1;
                 }
 
@@ -489,7 +489,7 @@ Esta función es semejante a la función _entrada_ para el modo de un solo jugad
 ```
 void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
 {
-    int salida = 0;//para que cuando encuentre la salida se incremente y termmine el juego
+    int salida = 0;//para que cuando encuentre la salida se incremente y termine el juego
 
     do{ //este bucle se va a ejecutar durante todo el juego, y es do while porque queremos que se inicie al menos una vez y luego continue
         //dentro del bucle vamos a hacer 3 funciones:
@@ -498,7 +498,6 @@ void juegosinvision(int lab[][X], int pos_x_jug, int pos_y_jug,jugador j[])
          //para dibujar, imprimir, el laberinto en pantalla
 
         entrada(lab, &pos_x_jug, &pos_y_jug, &salida);
-
         //para verificar y modificar las posiciones
         //necesitaremos que lo que se modifique dentro de la funcion, se modifique tambien fuera
         //para modificar variables dentro y fuera de la funcion, haremos paso por referencia con punteros
