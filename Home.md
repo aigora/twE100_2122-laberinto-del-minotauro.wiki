@@ -8,15 +8,32 @@ Además podrás disfrutarlo también con otra persona en el modo multijugador
 ## Ejecución del programa
 La ejecución del programa es la siguiente:
   
- Para empezar, se pide al usuario su nombre, edad y un nombre de usuario. Después de esto, aparece el menú para que se elija la opción que se prefiera.
-![usuario y menu](https://user-images.githubusercontent.com/79969797/170550898-b17a9401-43d6-4146-9de8-fdb3df789ede.png)
+ Para empezar, se pide al usuario su nombre, edad y un nombre de usuario. Este puede elegir si introducir datos genéricos o presentar sus propios datos. A continuación, decidirá si quiere guardar esos datos que ha introducido en el fichero de usuarios para que pueda usarlo en un futuro otra vez o no.
+
+Si el usuario marca 1, aparece en pantalla el fichero con las opciones:
+![image](https://user-images.githubusercontent.com/79969797/170764036-14933ae4-f569-4df2-8edb-d89e6afee64d.png)
+
+Si se marca un numero que no tiene asignado un usuario, el programa te dirá que ese valor no es válido y te volverá a dar opción de elegir
+![image](https://user-images.githubusercontent.com/79969797/170764241-426ecd0a-f88b-4394-a071-26327d13c252.png)
+
+Sin embargo, si eliges una opción válida:
+![image](https://user-images.githubusercontent.com/79969797/170764369-4872121d-ed38-4412-93c0-31f42a0c14e3.png)
+
+Volviendo atrás, si el usuario decide pulsar 2 y utilizar sus propios datos, el programa les pedirá y posteriormente preguntará si se quieren guardar en el fichero que almacena los distintos usuarios.
+![image](https://user-images.githubusercontent.com/79969797/170764752-33189573-7d79-49c0-94b0-bb9750da94f3.png)
+
+Tanto si se decide guardar como no, lo siguiente que hace el programa es mostrarte el menú del juego para comenzar a jugar
+![image](https://user-images.githubusercontent.com/79969797/170764959-09f088ae-6d9f-4da6-bedf-d189919bc1a6.png)
 
 Si el usuario pulsa 1, se ejecuta el fichero que explica la dinámica del juego y vuelve a mostrar el menú.
 ![image](https://user-images.githubusercontent.com/79969797/170552957-03491561-fa78-41b5-988a-e8ca3f325fef.png)
 
-Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo jugador también su nombre, edad y usuario usando el vector de estructura que se utiliza tanto para pedir los datos al usuario 2 como al usuario 1. Después de eso, se inicia el laberinto multijugador.
-![image](https://user-images.githubusercontent.com/79969797/170553755-881e317b-5ed3-4d32-add7-441fd83d9f54.png)
-![image](https://user-images.githubusercontent.com/79969797/170554049-6a84f1c7-18fe-47da-947c-115f11a972ec.png)
+Si el usuario pulsa 2, se inicia el juego multijugador; pidiendo al segundo jugador una decisión análoga a la que se le pidió al primero. El segundo usuario decidirá si escoger un usuario genérico que se encuentre en el fichero o compartir sus propios datos. Si anteriormente el jugador 1 guardó su perfil, el jugador 2 verá lo verá en la lista ya que ya estará guardado en el fichero.
+![image](https://user-images.githubusercontent.com/79969797/170765655-bdea9545-60bf-4c2d-bd9c-31c7e6030fe1.png)
+![image](https://user-images.githubusercontent.com/79969797/170765767-1bda90bd-fad5-4fe5-b6bd-a38ab341621f.png)
+
+Cuando se pulsa una tecla y enter, comienza el juego multijugador y aparece el laberinto en el que los dos usuarios podrán interactuar
+![image](https://user-images.githubusercontent.com/79969797/170765980-7a82f909-3007-494a-ae0c-b795d6b4195b.png)
 
 Cuando se termina el mapa multijugador, vuelve de nuevo al menú para que el usuario escoja otra opción o vuelva a repetir con la misma.
 ![image](https://user-images.githubusercontent.com/79969797/170555495-43a1b801-1721-439c-9796-a50d3ac9a570.png)
